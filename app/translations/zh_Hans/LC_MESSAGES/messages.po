@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-12 10:50+0000\n"
+"POT-Creation-Date: 2026-12-01 21:04+0000\n"
 "PO-Revision-Date: 2026-09-11 08:03+0000\n"
 "Last-Translator: wolfling45 <tdwangfei@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -159,6 +159,14 @@ msgstr "管理员创建"
 msgid "Admin updated"
 msgstr "管理员更新"
 
+msgid "You cannot delete the last admin account."
+msgstr ""
+
+msgid ""
+"Other data, such as API keys, still belongs to this admin account. Remove it "
+"first, then delete the account."
+msgstr ""
+
 #, python-brace-format
 msgid "All passkeys for {} have been reset"
 msgstr "{} 的所有密钥已重置"
@@ -188,6 +196,11 @@ msgstr "LDAP 身份验证尚未启用"
 msgid "LDAP admin authentication is not allowed"
 msgstr "不允许使用 LDAP 管理员身份验证"
 
+msgid ""
+"LDAP admin sign-in needs an admin group. Set the Admin Group DN in the LDAP "
+"settings."
+msgstr ""
+
 msgid "Invalid LDAP credentials"
 msgstr "LDAP凭据无效"
 
@@ -196,6 +209,9 @@ msgstr "在 LDAP 响应中未找到用户 DN"
 
 msgid "User is not authorized as an administrator"
 msgstr "用户未被授权为管理员"
+
+msgid "Passkey required"
+msgstr ""
 
 msgid "Login successful"
 msgstr "登录成功"
@@ -208,9 +224,6 @@ msgstr ""
 
 msgid "Invalid username or password"
 msgstr "用户名或密码无效"
-
-msgid "No pending 2FA authentication"
-msgstr "无待处理的双重身份验证"
 
 msgid "Authentication failed"
 msgstr "认证失败"
@@ -247,6 +260,24 @@ msgstr "表单数据无效：%(errors)s"
 msgid ""
 "There was an issue setting up your access. Please contact your server admin."
 msgstr "设置您的访问权限时出现问题。请联系您的服务器管理员。"
+
+msgid "This invitation has already been used."
+msgstr ""
+
+msgid "This invitation is being used right now. Try again later."
+msgstr ""
+
+msgid ""
+"Your Plex username is already used by another account on this server. Ask "
+"the server admin for help."
+msgstr ""
+
+msgid "Your account could not be created. Contact the server administrator."
+msgstr ""
+
+#, python-format
+msgid "Wizarr could not create your account on %(servers)s. Try again."
+msgstr ""
 
 msgid "Settings saved successfully!"
 msgstr "设置保存成功！"
@@ -304,6 +335,11 @@ msgstr "LDAP 未配置"
 #, python-format
 msgid "Failed to list LDAP users: %(error)s"
 msgstr "LDAP 用户列表获取失败：%(error)s"
+
+msgid ""
+"This Wizarr instance has no admin account. On the server, run the recovery "
+"tool and choose option 4 to create one."
+msgstr ""
 
 msgid "Admin account created – welcome!"
 msgstr "管理员账户创建成功 – 欢迎！"
@@ -460,6 +496,9 @@ msgstr ""
 msgid "User Sync Filter"
 msgstr ""
 
+msgid "Choose an admin group to allow admin login via LDAP."
+msgstr ""
+
 msgid "Server Type"
 msgstr "服务器类型"
 
@@ -492,6 +531,35 @@ msgstr "Discord 账号ID"
 
 msgid "External URL"
 msgstr "外部链接地址"
+
+msgid ""
+"This page is out of date or your session expired. Reload the page and try "
+"again."
+msgstr ""
+
+#, python-format
+msgid "Too many attempts. Wait %(seconds)s seconds and try again."
+msgstr ""
+
+msgid ""
+"Wizarr does not connect to link-local or cloud metadata addresses "
+"(169.254.x.x, fe80::/10, fd00:ec2::254, 100.100.100.200). Use the LAN "
+"address or the host name of the server."
+msgstr ""
+
+msgid "The URL is not valid."
+msgstr ""
+
+msgid "The URL must start with http:// or https://."
+msgstr ""
+
+msgid "The URL must include a host name or an IP address."
+msgstr ""
+
+msgid ""
+"The server redirected to a different host or port. Wizarr does not follow "
+"it. Enter the address that the server redirects to."
+msgstr ""
 
 #, python-format
 msgid "Server returned status code %(status_code)s"
@@ -569,8 +637,26 @@ msgstr "Drop"
 msgid "No default steps found for server type: {}"
 msgstr "没有找到服务器类型 {} 的默认步骤"
 
+msgid "This username is already taken. Choose another username."
+msgstr ""
+
+msgid "Please correct the highlighted fields."
+msgstr ""
+
 msgid "Admin"
 msgstr "管理员"
+
+msgid ""
+"Wizarr receives requests through a reverse proxy, but TRUST_PROXY_HEADERS is "
+"off. The rate limits then count all visitors together. Set "
+"TRUST_PROXY_HEADERS=true when only the proxy can reach Wizarr."
+msgstr ""
+
+msgid "Read more"
+msgstr ""
+
+msgid "Close"
+msgstr "关闭"
 
 msgid "Profile"
 msgstr "个人资料"
@@ -1111,9 +1197,6 @@ msgstr "照片上传"
 msgid "Basic Access"
 msgstr "基本权限"
 
-msgid "Close"
-msgstr "关闭"
-
 msgid "Edit User"
 msgstr "编辑用户"
 
@@ -1295,6 +1378,12 @@ msgstr "注册通行密钥失败"
 msgid "Failed to complete passkey registration"
 msgstr "完成通行密钥注册失败"
 
+msgid "Request refused."
+msgstr ""
+
+msgid "Go back"
+msgstr ""
+
 msgid "Permission denied."
 msgstr "权限被拒绝。"
 
@@ -1306,6 +1395,9 @@ msgstr "缺少了一些东西。"
 
 msgid "Sorry, we can't find that page. It doesn't seem to exist!"
 msgstr "抱歉，我们找不到那个页面。它似乎不存在！"
+
+msgid "Slow down."
+msgstr ""
 
 msgid "Internal Server Error."
 msgstr "内部服务器错误。"
@@ -1474,6 +1566,12 @@ msgstr "测试并保存更改"
 msgid "Edit Server"
 msgstr "编辑服务器"
 
+msgid "Loading…"
+msgstr "加载中……"
+
+msgid "Please select at least one server for the invitation."
+msgstr "请至少选择一个服务器进行邀请。"
+
 msgid "Create Invitation"
 msgstr "创建邀请"
 
@@ -1507,38 +1605,6 @@ msgstr "向导组合包"
 msgid "Automatic"
 msgstr "自动"
 
-msgid "Advanced Options"
-msgstr "高级选项"
-
-msgid "Invite Settings"
-msgstr "邀请设置"
-
-msgid "Unlimited Usages"
-msgstr "不限制使用次数"
-
-msgid "Duration"
-msgstr "有效期"
-
-msgid "in days"
-msgstr "以天为单位"
-
-msgid "Show Information"
-msgstr "显示信息"
-
-msgid ""
-"When set, invited user(s) will be removed from the Plex server after a "
-"number of days. (1-999)"
-msgstr "设置后，受邀用户将在若干天后从 Plex 服务器中移除。（1-999 天）"
-
-msgid "LDAP Integration"
-msgstr "LDAP 集成"
-
-msgid "Create LDAP User"
-msgstr "创建 LDAP 用户"
-
-msgid "Automatically create an LDAP user when this invitation is accepted"
-msgstr "接受邀请后自动创建 LDAP 用户"
-
 msgid "Target servers"
 msgstr "目标服务器"
 
@@ -1564,8 +1630,34 @@ msgstr "可同时进行流媒体播放的设备数量。设置为 0 表示无限
 msgid "Select Libraries"
 msgstr "选择媒体库"
 
-msgid "Loading…"
-msgstr "加载中……"
+msgid "Advanced Options"
+msgstr "高级选项"
+
+msgid "Invite Settings"
+msgstr "邀请设置"
+
+msgid "Unlimited Usages"
+msgstr "不限制使用次数"
+
+msgid "Duration"
+msgstr "有效期"
+
+msgid "in days"
+msgstr "以天为单位"
+
+msgid ""
+"When set, invited user(s) will be removed from the Plex server after a "
+"number of days. (1-999)"
+msgstr "设置后，受邀用户将在若干天后从 Plex 服务器中移除。（1-999 天）"
+
+msgid "LDAP Integration"
+msgstr "LDAP 集成"
+
+msgid "Create LDAP User"
+msgstr "创建 LDAP 用户"
+
+msgid "Automatically create an LDAP user when this invitation is accepted"
+msgstr "接受邀请后自动创建 LDAP 用户"
 
 msgid "Successfully generated an Invitation!"
 msgstr "已成功生成邀请！"
@@ -1581,9 +1673,6 @@ msgstr "链接已复制到剪贴板！"
 
 msgid "Create Another"
 msgstr "创建另一个"
-
-msgid "Please select at least one server for the invitation."
-msgstr "请至少选择一个服务器进行邀请。"
 
 msgid "Password Reset Link"
 msgstr "密码重置链接"
@@ -1728,6 +1817,53 @@ msgstr "没有API密钥"
 
 msgid "Get started by creating a new API key."
 msgstr "开始使用前，请创建一个新的API密钥。"
+
+msgid "Content Restrictions"
+msgstr ""
+
+msgid ""
+"Plex hides content from the invited user with these filters. Separate values "
+"with commas. Leave a field empty for no filter. Requires Plex Pass."
+msgstr ""
+
+msgid "Movies"
+msgstr ""
+
+msgid "E.g. G, PG, PG-13"
+msgstr ""
+
+msgid "E.g. R, NC-17"
+msgstr ""
+
+msgid "TV Shows"
+msgstr ""
+
+msgid "E.g. TV-Y, TV-G"
+msgstr ""
+
+msgid "E.g. TV-MA"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Exclude labels"
+msgstr ""
+
+msgid "E.g. private"
+msgstr ""
+
+msgid "Allow only labels"
+msgstr ""
+
+msgid "E.g. kids"
+msgstr ""
+
+msgid "Allow only ratings"
+msgstr ""
+
+msgid "Exclude ratings"
+msgstr ""
 
 msgid "Media Servers"
 msgstr "媒体服务器"
@@ -1997,8 +2133,10 @@ msgstr "允许管理员通过 LDAP 登录"
 msgid "Enable admin login using LDAP credentials"
 msgstr "启用管理员通过 LDAP 凭据登录"
 
-msgid "Optional: Restrict admin access to members of this LDAP group"
-msgstr "可选：将管理员访问限制为该 LDAP 组的成员"
+msgid ""
+"Required for admin login via LDAP: only members of this LDAP group can sign "
+"in as admins"
+msgstr ""
 
 msgid "Notification Agents"
 msgstr "通知代理设置"
@@ -2982,6 +3120,15 @@ msgstr ""
 
 msgid "Open RomM"
 msgstr ""
+
+#~ msgid "No pending 2FA authentication"
+#~ msgstr "无待处理的双重身份验证"
+
+#~ msgid "Optional: Restrict admin access to members of this LDAP group"
+#~ msgstr "可选：将管理员访问限制为该 LDAP 组的成员"
+
+#~ msgid "Show Information"
+#~ msgstr "显示信息"
 
 #~ msgid "Please log in to continue"
 #~ msgstr "请登录以继续操作"

@@ -1,4 +1,5 @@
 import base64
+import logging
 
 from flask import (
     Blueprint,
@@ -35,6 +36,7 @@ from app.services.media.service import (
     invalidate_server_caches,
     list_users_for_server,
     scan_libraries_for_server,
+    server_type_choices,
     upsert_scanned_libraries,
 )
 
@@ -97,6 +99,7 @@ def create_server():
                     "modals/create-server.html",
                     error=error_msg,
                     values=_typed_values(),
+                    server_types=server_type_choices(),
                 )
             )
             resp.headers["HX-Retarget"] = "#create-server-modal"
@@ -147,7 +150,9 @@ def create_server():
 
         return redirect(url_for("media_servers.list_servers"))
     # GET
-    return render_template("modals/create-server.html", error="")
+    return render_template(
+        "modals/create-server.html", error="", server_types=server_type_choices()
+    )
 
 
 @media_servers_bp.post("/<int:server_id>/scan-libraries")
@@ -157,8 +162,11 @@ def scan_server_libraries(server_id):
     try:
         items, authoritative = scan_libraries_for_server(server)
     except Exception as exc:
-        error_message = str(exc) if str(exc) else "Library scan failed"
-        flash(f"Library scan failed: {exc}", "error")
+        # The error text can contain text from the upstream reply, so it goes
+        # to the log only.
+        logging.warning("Library scan failed for server %s: %s", server.id, exc)
+        error_message = "Library scan failed. Check the server URL and API key."
+        flash(error_message, "error")
         return (
             f"<div class='text-red-500 p-3 border border-red-300 rounded-lg bg-red-50 dark:bg-red-900 dark:border-red-700'><strong>Error:</strong> {error_message}</div>",
             500,
@@ -199,6 +207,7 @@ def edit_server(server_id):
                     server=server,
                     error=error_msg,
                     values=_typed_values(),
+                    server_types=server_type_choices(server.server_type),
                 )
             )
             resp.headers["HX-Retarget"] = "#create-server-modal"
@@ -223,7 +232,12 @@ def edit_server(server_id):
         invalidate_server_caches(server.id)
         return redirect(url_for("media_servers.list_servers"))
     # GET → modal
-    return render_template("modals/edit-server.html", server=server, error="")
+    return render_template(
+        "modals/edit-server.html",
+        server=server,
+        error="",
+        server_types=server_type_choices(server.server_type),
+    )
 
 
 @media_servers_bp.route("/", methods=["DELETE"])

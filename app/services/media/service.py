@@ -20,6 +20,7 @@ from flask import current_app
 
 from app.extensions import db
 from app.models import Identity, MediaServer, Settings, User
+from app.services import outbound
 from app.services.email import send_user_lifecycle_email
 
 from .client_base import CLIENTS, EMAIL_RE
@@ -226,6 +227,34 @@ def get_client(
     return client
 
 
+# Order of the server-type picker, kept as it has always appeared. Anything else
+# registered is appended alphabetically, so a new client shows up in the create and
+# edit modals without anyone editing a template.
+_SERVER_TYPE_ORDER = (
+    "plex",
+    "jellyfin",
+    "emby",
+    "audiobookshelf",
+    "romm",
+    "komga",
+    "kavita",
+)
+
+
+def server_type_choices(current: str | None = None) -> list[tuple[str, str]]:
+    """Return ``(server_type, label)`` pairs for every registered media client.
+
+    ``current`` is the type of a server being edited. It is always included, even
+    when no client is registered for it, so saving the edit form can never
+    silently rewrite the stored type to whichever option happens to come first.
+    """
+    names = [n for n in _SERVER_TYPE_ORDER if n in CLIENTS]
+    names += sorted(n for n in CLIENTS if n not in _SERVER_TYPE_ORDER)
+    if current and current not in names:
+        names.insert(0, current)
+    return [(name, name.title()) for name in names]
+
+
 def check_server_connection(server_type: str, url: str, token: str) -> tuple[bool, str]:
     """Run the registered client's connection check for ``server_type``.
 
@@ -235,6 +264,8 @@ def check_server_connection(server_type: str, url: str, token: str) -> tuple[boo
     client_class = CLIENTS.get(server_type)
     if client_class is None:
         return False, f"Unknown server type '{server_type}'"
+    if problem := outbound.url_error(url):
+        return False, problem
     return client_class.check_connection(url, token)
 
 

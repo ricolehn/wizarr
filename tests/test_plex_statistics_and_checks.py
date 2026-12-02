@@ -13,21 +13,16 @@ All Plex calls go to fakes. No test uses the network.
 from types import SimpleNamespace
 
 import pytest
+import requests
 
 from app.blueprints.plex import routes as plex_routes
 from app.extensions import db
 from app.models import MediaServer, User
 from app.services import servers as servers_module
-from app.services.media import plex as plex_module
 from app.services.media.plex import PlexClient
 from app.services.servers import PLEX_CHECK_TIMEOUT, check_plex
 
-
-@pytest.fixture(autouse=True)
-def _clear_plex_caches():
-    plex_module.clear_plex_connection_cache()
-    yield
-    plex_module.clear_plex_connection_cache()
+pytestmark = pytest.mark.usefixtures("clear_media_caches")
 
 
 class _FakePlexServer:
@@ -94,6 +89,8 @@ def test_check_plex_uses_a_connect_timeout(monkeypatch):
     assert check_plex("http://plex.local", "tok") == (True, "")
     ((args, kwargs),) = calls
     assert args == ("http://plex.local",)
+    # The session refuses link-local addresses and redirects to other hosts.
+    assert isinstance(kwargs.pop("session"), requests.Session)
     assert kwargs == {"token": "tok", "timeout": PLEX_CHECK_TIMEOUT}
     connect_timeout, _read_timeout = PLEX_CHECK_TIMEOUT
     assert connect_timeout <= 5
@@ -113,4 +110,5 @@ def test_plex_scan_uses_a_connect_timeout(monkeypatch):
     assert plex_routes._scan("http://scan-timeout.local", "tok") == ["Movies"]
     ((args, kwargs),) = calls
     assert args == ("http://scan-timeout.local", "tok")
+    assert isinstance(kwargs.pop("session"), requests.Session)
     assert kwargs == {"timeout": PLEX_CHECK_TIMEOUT}

@@ -1,4 +1,5 @@
 import json
+import secrets
 from datetime import UTC, datetime
 from typing import Any
 
@@ -106,6 +107,11 @@ class Invitation(db.Model):
     plex_allow_sync = db.Column(db.Boolean, default=False, nullable=True)
     plex_home = db.Column(db.Boolean, default=False, nullable=True)
     plex_allow_channels = db.Column(db.Boolean, default=False, nullable=True)
+    # Plex content restrictions (label and rating filters) for each library
+    # type, in the plexapi filter format. See app/services/plex_restrictions.py.
+    plex_filter_movies = db.Column(db.JSON, nullable=True)
+    plex_filter_television = db.Column(db.JSON, nullable=True)
+    plex_filter_music = db.Column(db.JSON, nullable=True)
     server_id = db.Column(
         db.Integer, db.ForeignKey("media_server.id", ondelete="SET NULL"), nullable=True
     )
@@ -154,19 +160,6 @@ class Invitation(db.Model):
     def get_all_users(self):
         """Get all users who have used this invitation."""
         return list(self.users)  # type: ignore
-
-    def get_user_count(self):
-        """Get the total number of users who have used this invitation."""
-        return len(list(self.users))  # type: ignore
-
-    def get_first_user(self):
-        """Get the first user who used this invitation (for backward compatibility)."""
-        users_list = list(self.users)  # type: ignore
-        return users_list[0] if users_list else None
-
-    def has_user(self, user):
-        """Check if a specific user has used this invitation."""
-        return user in list(self.users)  # type: ignore
 
 
 class Settings(db.Model):
@@ -322,6 +315,10 @@ class User(db.Model, UserMixin):
 # ───────────────────────────────────────────────────────────────────────────────
 #  Multi-admin support (2025-07)
 # ───────────────────────────────────────────────────────────────────────────────
+def _new_session_token() -> str:
+    return secrets.token_hex(16)
+
+
 class AdminAccount(db.Model, UserMixin):
     """Dedicated model for administrator accounts.
 
@@ -345,6 +342,10 @@ class AdminAccount(db.Model, UserMixin):
     auth_source = db.Column(db.String, nullable=False, default="local")
     external_id = db.Column(db.String, nullable=True)
 
+    # Part of the session identity (see get_id). A new token ends the other
+    # sessions and remember cookies of the account. (2026-12)
+    session_token = db.Column(db.String, nullable=True, default=_new_session_token)
+
     # ── helpers ────────────────────────────────────────────────────────────
     def set_password(self, raw_password: str):
         """Hash *raw_password* with *scrypt* and store it."""
@@ -353,6 +354,15 @@ class AdminAccount(db.Model, UserMixin):
         )
 
         self.password_hash = generate_password_hash(raw_password, "scrypt")
+        self.rotate_session_token()
+
+    def rotate_session_token(self) -> None:
+        """End the other sessions and remember cookies of this account."""
+        self.session_token = _new_session_token()
+
+    def get_id(self) -> str:
+        """Return the Flask-Login identity: ``"<id>:<session token>"``."""
+        return f"{self.id}:{self.session_token or ''}"
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
